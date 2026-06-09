@@ -22,7 +22,7 @@ import Contact from "./pages/Contact";
 function App() {
   return (
     <Router>
-      <Header />
+      
       <Navbar />
 
       <Routes>

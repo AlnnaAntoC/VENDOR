@@ -5,7 +5,13 @@ import { useState } from "react";
 
 const Navbar = () => {
   const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  const handleNavigate = (path) => {
+    navigate(path);
+    setMenuOpen(false);
+  };
 
   const scrollToSection = (id) => {
     navigate("/services");
@@ -13,48 +19,57 @@ const Navbar = () => {
     setTimeout(() => {
       const section = document.getElementById(id);
       if (section) {
-        section.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
+        section.scrollIntoView({ behavior: "smooth" });
       }
     }, 300);
+
+    setMenuOpen(false);
   };
 
   return (
     <nav className="navbar">
+
       <div className="logo-wrapper">
         <img src={logo} alt="Company Logo" className="logo-img" />
       </div>
 
-      <div className="nav-links">
+      {/* HAMBURGER */}
+      <div
+        className={`hamburger ${menuOpen ? "active" : ""}`}
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
 
-        <button onClick={() => navigate("/")}>Home</button>
-        <button onClick={() => navigate("/about")}>About Us</button>
+      {/* NAV LINKS */}
+      <div className={`nav-links ${menuOpen ? "show" : ""}`}>
 
-        {/* DROPDOWN */}
+        <button onClick={() => handleNavigate("/")}>Home</button>
+
+        <button onClick={() => handleNavigate("/about")}>About Us</button>
+
         <div
           className="dropdown"
-          onMouseEnter={() => setOpen(true)}
-          onMouseLeave={() => setOpen(false)}
+          onClick={() => setDropdownOpen(!dropdownOpen)}
         >
           <button className="dropdown-btn">Services ▾</button>
 
-          {open && (
-            <div className="dropdown-menu">
-              <button onClick={() => scrollToSection("medical-section")}>
-                Medical Division
-              </button>
-              <button onClick={() => scrollToSection("trading-section")}>
-                Trading Division
-              </button>
-            </div>
-          )}
+          <div className={`dropdown-menu ${dropdownOpen ? "open" : ""}`}>
+            <button onClick={() => scrollToSection("medical-section")}>
+              Medical Division
+            </button>
+            <button onClick={() => scrollToSection("trading-section")}>
+              Trading Division
+            </button>
+          </div>
         </div>
 
-        
-        <button onClick={() => navigate("/contact")}>Contact Us</button>
-        
+        <button onClick={() => handleNavigate("/contact")}>
+          Contact Us
+        </button>
+
       </div>
     </nav>
   );

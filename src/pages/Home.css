@@ -7,7 +7,7 @@
 
 /* ================= NAVBAR SPACER ================= */
 .navbar-spacer {
-  height: 110px;
+  height: 0px;
   width: 100%;
 }
 
@@ -15,7 +15,7 @@
 .hero-carousel {
   position: relative;
   width: 100%;
-  height: 90vh;
+  height: 100vh;
   background-color: #ffffff;
   overflow: hidden;
   font-family: "Poppins", "Segoe UI", sans-serif;
@@ -534,10 +534,10 @@
   max-width: 1600px;
   margin: 0 auto;
   padding: 28px 0;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgb(255, 255, 255);
   border-radius: 60px;
   overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 20px 60px rgba(255, 255, 255, 0.379);
 }
 
 /* Continuous scrolling track */

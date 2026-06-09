@@ -1,146 +1,162 @@
-
-/* ---------- NAVBAR ---------- */
+/* NAVBAR */
 .navbar {
   position: fixed;
-  top: 30px; /* height of header */
+  top: 5px; /* adjust if header height differs */
   left: 0;
   right: 0;
-  height: 70px; /* adjust as needed */
-  padding:  40px;
+  height: 80px;
+  padding: 0 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  background: rgba(255, 255, 255, 0);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0);
   z-index: 1000;
-  transition: all 0.3s ease;
 }
 
-/* Logo styles */
-.logo-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
+/* LOGO */
 .logo-img {
-  height: 80px; /* bigger logo */
-  width: auto;
-  object-fit: contain;
-  transition: transform 0.3s ease;
+  height: 80px;
 }
 
-/* Nav links */
+/* NAV LINKS (DESKTOP) */
 .nav-links {
   display: flex;
   gap: 25px;
+  align-items: center;
 }
 
 .nav-links button {
   border: none;
   background: none;
   cursor: pointer;
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 600;
-  padding: 10px 15px;
-  border-radius: 8px;
-  color: #1e105d;
-  transition: all 0.3s ease;
-  position: relative;
-  font-family: 'Montserrat', sans-serif;
+  color: #ffffff;
+  padding: 8px 12px;
 }
 
-/* Hover effect with gradient underline */
+.nav-links button {
+  position: relative;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
+/* Neon underline base */
 .nav-links button::after {
   content: "";
   position: absolute;
-  width: 0%;
-  height: 2px;
-  bottom: 0;
   left: 0;
-  background: linear-gradient(90deg, #06a88a, #03767c);
-  transition: 0.3s ease;
+  bottom: -4px;
+  width: 0%;
+  height: 3px;
+  background: #72f7ec; /* Neon color */
+  box-shadow: 0 0 8px #f2ffff, 0 0 16px #6bf2f7; /* Glow effect */
+  transition: width 0.3s ease;
+}
+
+/* Hover effect */
+.nav-links button:hover {
+  color: #008e93; /* Neon text */
 }
 
 .nav-links button:hover::after {
   width: 100%;
 }
 
-.nav-links button:hover {
-  color: #290a8e;
-  transform: translateY(-2px);
-}
-
-/* ---------- CONTENT SPACING ---------- */
-/* Ensure page content is below fixed header + navbar */
-.page-container {
-  margin-top: 120px; /* header height + navbar height */
-}
-
-/* Dropdown container */
+/* DROPDOWN */
 .dropdown {
   position: relative;
 }
 
-/* Dropdown button */
-.dropdown-btn {
-  background: none;
-  border: none;
-  font-size: 1.1rem;
-  padding: 10px 15px;
-  cursor: pointer;
-  color: #3ee4d0;
-}
-
-/* Dropdown menu */
 .dropdown-menu {
   position: absolute;
   top: 35px;
   left: 0;
   background: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  display: flex;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: none;
   flex-direction: column;
-  min-width: 200px;
-  z-index: 10;
+  min-width: 180px;
 }
 
-/* Dropdown items */
+.dropdown-menu.open {
+  display: flex;
+}
+
 .dropdown-menu button {
   padding: 10px;
-  border: none;
-  background: white;
-  cursor: pointer;
   text-align: left;
+  background: white;
+  border: none;
+  cursor: pointer;
 }
 
 .dropdown-menu button:hover {
-  background: #e7fdfb;
+  background: #f2f2f2;
 }
 
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
 
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #1e105d;
+  transition: 0.3s;
+}
 
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
 
-/* ---------- Responsive ---------- */
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* MOBILE */
 @media (max-width: 768px) {
-  .header {
-    height: 60px;
-    padding: 0 15px;
-    font-size: 0.8rem;
+
+  .hamburger {
+    display: flex;
   }
-  .navbar {
-    top: 60px;
-    padding: 0 20px;
-  }
-  .page-container {
-    margin-top: 130px;
-  }
-  .logo-img {
-    height: 50px;
-  }
+
   .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 40%;
+    background: rgba(255, 255, 255, 0.614);
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
     gap: 15px;
+    display: none;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .dropdown-menu {
+    position: static;
+    box-shadow: none;
+    width: 100%;
   }
 }
